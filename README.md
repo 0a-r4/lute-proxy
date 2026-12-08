@@ -18,6 +18,12 @@ Or build from source with [Rokit](https://github.com/rojo-rbx/rokit):
 rokit install && lute compile src/main.luau --output dist/lute-proxy
 ```
 
+On Windows (PowerShell):
+
+```powershell
+rokit install; lute compile src/main.luau --output dist/lute-proxy.exe
+```
+
 ## Quick Start
 
 1. Edit `config.toml` to set your `auth_token` and `allowed_hosts`.
