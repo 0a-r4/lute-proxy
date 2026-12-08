@@ -1,0 +1,26 @@
+# Lute Proxy Gateway (lute-proxy) Configuration
+
+# 프록시 서버가 리슨할 포트
+port = 8080
+
+# Roblox 서버(또는 클라이언트)가 X-Proxy-Auth 헤더로 전달해야 하는 비밀 인증 토큰
+auth_token = "change-me-to-a-strong-secret-token"
+
+# 프록시 포워딩을 허용할 외부 호스트 화이트리스트 (정확한 host 일치만 허용)
+allowed_hosts = [
+    "httpbin.org",
+    "discord.com",
+    "api.openai.com",
+    "users.roblox.com",
+]
+
+# 대상 도메인별 자동 주입 비밀 헤더 설정
+# 예시:
+# [inject_headers."api.openai.com"]
+# Authorization = "Bearer sk-your-openai-api-key"
+#
+# [inject_headers."discord.com"]
+# Authorization = "Bot your-discord-bot-token"
+
+[inject_headers."httpbin.org"]
+X-Injected-By = "lute-proxy"
