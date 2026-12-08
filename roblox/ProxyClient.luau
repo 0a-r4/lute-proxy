@@ -1,7 +1,7 @@
 --!strict
 -- ProxyClient.luau
--- Roblox Studio ServerScriptService용 lute-proxy 연동 클라이언트 모듈
--- 주의: 이 모듈은 Roblox 서버 환경(HttpService)에서 실행됩니다.
+-- lute-proxy client module for Roblox Studio ServerScriptService
+-- Note: This module runs in the Roblox server environment (HttpService).
 
 local HttpService = game:GetService("HttpService")
 
@@ -172,35 +172,35 @@ return ProxyClient
 
 --[[
 ================================================================================
-Roblox Studio ServerScriptService 사용 예제
+Roblox Studio ServerScriptService Usage Example
 ================================================================================
 
 local ServerScriptService = game:GetService("ServerScriptService")
 local ProxyClient = require(ServerScriptService:WaitForChild("ProxyClient"))
 
--- 1. 프록시 클라이언트 초기화 (실제 운영 시 authToken은 Secrets 또는 안전한 서버 설정으로 관리)
+-- 1. Initialize proxy client (in production, manage authToken via Secrets or secure server config)
 local proxy = ProxyClient.new(
 	"http://127.0.0.1:8080",
 	"change-me-to-a-strong-secret-token"
 )
 
--- 2. GET 요청 예제 (미들웨어 캐시 확인 가능)
+-- 2. GET request example (can inspect middleware cache)
 local getRes = proxy:GetAsync("https://httpbin.org/uuid")
 if getRes.Success then
 	print("UUID:", getRes.Data and getRes.Data.uuid)
 	print("X-Cache:", getRes.Headers["x-cache"] or getRes.Headers["X-Cache"])
 else
-	warn("GET 실패:", getRes.Error)
+	warn("GET failed:", getRes.Error)
 end
 
--- 3. POST 요청 예제 (테이블 자동 JSON 인코딩)
+-- 3. POST request example (auto JSON-encodes tables)
 local postRes = proxy:PostAsync("https://httpbin.org/anything", {
 	playerId = 123456,
 	action = "purchase",
 })
 if postRes.Success then
-	print("POST 응답:", postRes.Body)
+	print("POST response:", postRes.Body)
 else
-	warn("POST 실패:", postRes.Error)
+	warn("POST failed:", postRes.Error)
 end
 --]]
