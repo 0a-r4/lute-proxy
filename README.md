@@ -1,5 +1,7 @@
 ﻿# Lute Proxy
 
+> **Beta:** This project is currently in beta. Features, configuration, and behavior may change before `v1.0.0`.
+
 Single-binary API proxy powered by Lute for secret injection, host whitelisting, and Luau middleware.
 
 ## Features
